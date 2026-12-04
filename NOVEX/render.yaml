@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: novex-marketplace
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --threads 4 --timeout 120
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: NOVEX_SECRET_KEY
+        generateValue: true
+      - key: NOVEX_ADMIN_EMAIL
+        sync: false
+      - key: NOVEX_ADMIN_PASSWORD
+        sync: false
+      - key: NOVEX_DATABASE_PATH
+        value: /var/data/novex.db
+      - key: NOVEX_HTTPS_ONLY
+        value: "1"
+    disk:
+      name: novex-data
+      mountPath: /var/data
+      sizeGB: 1

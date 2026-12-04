@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}NOVEX — The Future of Shopping{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body><div class="ambient a1"></div><div class="ambient a2"></div><div class="ambient a3"></div>
+<header class="topbar glass"><a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">N</span>NOVEX</a>
+<nav class="desktop-nav"><a href="{{ url_for('shop') }}">Discover</a><a href="{{ url_for('shop',category='Electronics') }}">Electronics</a><a href="{{ url_for('shop',category='Fashion') }}">Fashion</a><a href="{{ url_for('shop',category='Home') }}">Home</a></nav>
+<div class="nav-actions"><a class="icon-link" href="{{ url_for('wishlist') }}">♡</a><a class="icon-link" href="{{ url_for('bag') }}">Bag <b>{{ cart_count }}</b></a>
+{% if current_user %}<a class="pill" href="{{ url_for('dashboard') }}">Hi, {{ current_user.name.split(' ')[0] }}</a><a class="small-link" href="{{ url_for('logout') }}">Log out</a>
+{% else %}<a class="pill" href="{{ url_for('login') }}">Sign in</a>{% endif %}</div></header>
+<main class="page">{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flashes">{% for cat,msg in messages %}<div class="flash {{cat}}">{{msg}}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}</main>
+<footer class="footer"><span>© {{ 2026 }} NOVEX</span><span>Thoughtful shopping. Future-forward design.</span><a href="{{ url_for('seller_register') }}">Become a seller</a></footer>
+<nav class="mobile-nav glass"><a href="{{ url_for('home') }}">⌂<small>Home</small></a><a href="{{ url_for('shop') }}">⌕<small>Shop</small></a><a href="{{ url_for('bag') }}">▢<small>Bag</small></a><a href="{{ url_for('wishlist') }}">♡<small>Saved</small></a><a href="{{ url_for('dashboard') }}">◉<small>Account</small></a></nav>
+<script src="{{ url_for('static',filename='app.js') }}"></script></body></html>

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Shop — NOVEX{% endblock %}{% block content %}
+<div class="page-heading"><div class="eyebrow">THE NOVEX MARKETPLACE</div><h1>Explore <em>everything.</em></h1><p>Search the edit, discover a category or find something unexpected.</p></div>
+<form class="search shop-search"><input id="shopSearch" name="q" value="{{ q }}" placeholder="Search products, brands, keywords…" autocomplete="off"><button>Search ↗</button><div class="suggestions"></div></form>
+<div class="category-row"><a class="category-chip {% if not selected_category %}active{% endif %}" href="{{ url_for('shop') }}">All products</a>{% for c in categories %}<a class="category-chip {% if selected_category==c.category %}active{% endif %}" href="{{ url_for('shop',category=c.category) }}">{{ c.category }}</a>{% endfor %}</div>
+<div class="results-label">{{ products|length }} products found</div><div class="product-grid">{% for p in products %}{% include "_product_card.html" %}{% else %}<div class="empty glass">No products match that search yet.</div>{% endfor %}</div>{% endblock %}
